@@ -86,10 +86,12 @@ export function createApp(): express.Application {
     const openapiPath = path.resolve(process.cwd(), '../docs/openapi.yaml');
     const localOpenapiPath = path.resolve(process.cwd(), './docs/openapi.yaml');
     let swaggerDocument;
+    let resolvedOpenapiPath = openapiPath;
 
     try {
       swaggerDocument = YAML.load(openapiPath);
     } catch {
+      resolvedOpenapiPath = localOpenapiPath;
       swaggerDocument = YAML.load(localOpenapiPath);
     }
 
@@ -97,7 +99,7 @@ export function createApp(): express.Application {
       app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
       app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
       app.get('/docs/openapi.yaml', (req, res) => {
-        res.sendFile(openapiPath);
+        res.sendFile(resolvedOpenapiPath);
       });
     }
   } catch {

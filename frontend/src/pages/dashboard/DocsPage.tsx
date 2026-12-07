@@ -67,7 +67,7 @@ function verifySoundForgeWebhook(payloadString, signatureHeader, secret) {
         </div>
 
         <a
-          href="/docs"
+          href={`${(import.meta.env.VITE_API_URL || 'http://localhost:4000').replace(/\/$/, '')}/docs`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/5 hover:bg-white/10 text-accent-indigo border border-white/8 rounded-xl text-xs font-semibold transition-colors"
